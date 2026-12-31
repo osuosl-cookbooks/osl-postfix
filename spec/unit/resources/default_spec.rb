@@ -48,6 +48,12 @@ describe 'osl_postfix' do
         )
       end
 
+      it 'logs the TLS version and cipher of each connection' do
+        is_expected.to create_postfix('default').with(
+          main_settings: hash_including('smtp_tls_loglevel' => '1', 'smtpd_tls_loglevel' => '1')
+        )
+      end
+
       it 'leaves the accumulator master state empty' do
         expect(state[:master_settings]).to eq({})
       end

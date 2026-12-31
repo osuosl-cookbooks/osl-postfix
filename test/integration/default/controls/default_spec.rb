@@ -8,6 +8,8 @@ control 'postfix-default' do
     its('smtp_use_tls') { should match 'no' }
     its('smtpd_tls_security_level') { should match smtpd_tls_security_level }
     its('smtp_tls_security_level') { should match 'may' }
+    its('smtp_tls_loglevel') { should cmp '1' }
+    its('smtpd_tls_loglevel') { should cmp '1' }
     its('compatibility_level') { should match '2' } if os.redhat?
   end
 

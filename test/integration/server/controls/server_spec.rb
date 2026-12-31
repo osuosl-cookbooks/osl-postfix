@@ -18,11 +18,13 @@ control 'postfix-server' do
     its('smtpd_tls_ciphers') { should cmp 'high' }
     its('smtpd_tls_eecdh_grade') { should cmp 'strong' }
     its('smtpd_tls_exclude_ciphers') { should cmp exclude_ciphers }
+    its('smtpd_tls_loglevel') { should cmp '1' }
     its('smtpd_tls_mandatory_protocols') { should cmp tls_protocols }
     its('smtpd_tls_protocols') { should cmp tls_protocols }
     its('smtpd_tls_security_level') { should cmp smtpd_tls_security_level }
     its('smtp_tls_ciphers') { should cmp 'high' }
     its('smtp_tls_exclude_ciphers') { should cmp exclude_ciphers }
+    its('smtp_tls_loglevel') { should cmp '1' }
     its('smtp_tls_mandatory_protocols') { should cmp tls_protocols }
     its('smtp_tls_protocols') { should cmp tls_protocols }
     its('smtp_tls_security_level') { should cmp 'may' }

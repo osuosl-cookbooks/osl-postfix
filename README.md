@@ -39,6 +39,9 @@ applies OSL TLS hardening defaults, and picks the relayhost from the node's
 default gateway (submission port 587 with TLS for known OSL submission-only
 gateways, otherwise port 25 plaintext).
 
+The defaults set `smtp_tls_loglevel` and `smtpd_tls_loglevel` to `1`, so the
+mail log records the TLS version and cipher of each encrypted connection.
+
 ```ruby
 osl_postfix 'default'                              # accepts the OSL defaults
 
